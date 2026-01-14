@@ -1,0 +1,13 @@
+# Ignore Visual Studio temporary files
+.vs/
+*.user
+*.suo
+*.exe
+*.obj
+*.pdb
+bin/
+obj/
+
+# Python cache files
+__pycache__/
+*.pyc

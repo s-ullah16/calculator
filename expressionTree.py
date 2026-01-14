@@ -1,25 +1,10 @@
-#Scott Snow
-#Comp 141, Homework 7
-#Python Calculator (calculator.py)
+class NumberExpressionTree:
+    def __init__(self, value):
+        self.value = value
 
-class ExpressionTree(object):
-    def __init__(self):
-        self.data = None
-        self.left = None
-        self.right = None
 
-class OperatorExpressionTree(ExpressionTree):
-    def __init__(self, data, left, right):
-        ExpressionTree.__init__(self)
-        self.data = data
+class OperatorExpressionTree:
+    def __init__(self, operator, left, right):
+        self.operator = operator
         self.left = left
         self.right = right
-    def getOperator(self):
-        return self.data
-
-class NumberExpressionTree(ExpressionTree):
-    def __init__(self, data):
-        ExpressionTree.__init__(self)
-        self.data = data
-    def getNumber(self):
-        return self.data

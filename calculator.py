@@ -1,65 +1,49 @@
-#Scott Snow
-#Comp 141, Homework 7
-#Python Calculator (calculator.py)
+﻿from parsers import Parsers
+from scanner import Scanner
+from evaluators import Evaluators
+from mytoken import TokenType
+from calcExceptions import CalcExceptions
 
-import evaluators
-from parsers import Parsers
-from token import TokenType
-from calcExceptions import *
-import scanner
-
-#Function used to print a description of the token
-#followed by the token itself
 def printTokens(tokens):
     iterator = 0
     expressions = ''
-    while iterator != len(tokens):
-        if tokens[iterator].getType() == TokenType.NUMBER_TOKEN:
-            print "Number:\t\t",
-            print tokens[iterator].getValue()
-            expressions += str(tokens[iterator].getValue()) + ' '
-        elif tokens[iterator].getType() == TokenType.OPERATOR_TOKEN:
-            print "Operator:\t",
-            print tokens[iterator].getValue()
-            expressions += str(tokens[iterator].getValue()) + ' '
-        elif tokens[iterator].getType() == TokenType.PAREN_TOKEN:
-            print "Parenthesis:\t",
-            print tokens[iterator].getValue()
-            expressions += str(tokens[iterator].getValue()) + ' '
+    while iterator < len(tokens):
+        token = tokens[iterator]
+        if token.getType() == TokenType.NUMBER_TOKEN:
+            print("Number:\t\t", end="")
+            print(token.getValue())
+            expressions += str(token.getValue()) + ' '
+        elif token.getType() == TokenType.OPERATOR_TOKEN:
+            print("Operator:\t", end="")
+            print(token.getValue())
+            expressions += str(token.getValue()) + ' '
+        elif token.getType() == TokenType.PAREN_TOKEN:
+            print("Parenthesis:\t", end="")
+            print(token.getValue())
+            expressions += str(token.getValue()) + ' '
         iterator += 1
-    print 'Expression:',
-    print expressions
+    print("Expression:", expressions)
 
 def main():
     while True:
-        print "\nPython Calculator: "
-        line = list()
-        while True:
-            user_input = raw_input("Enter Expression: ")
-            user_input = user_input.replace(' ', '')
-            if user_input is not None and len(user_input.strip()) == 0:
-                break
-            user_input += " "
-            line.append(user_input)
-            break
-        expr = line
-        if len(expr) == 0:
+        print("\nPython Calculator: ")
+        user_input = input("Enter Expression (or press enter to quit): ").strip()
+        if len(user_input) == 0:
             break
         try:
-            scan = scanner.Scanner()
-            tokens = list()
-            tokens = scan.parseExpression(expr[0])
+            scan = Scanner()
+            tokens = scan.parseExpression(user_input)
             printTokens(tokens)
             parsers = Parsers()
             expressionTree = parsers.parse(tokens)
-            evaluator = evaluators.Evaluators()
+            evaluator = Evaluators()  # ← missing in your code
             result = evaluator.evaluate(expressionTree)
-            print '\nResult:',
-            print result
-        except CalcExceptions, x:
-            print 'Error!:',
-            print x.message
+            print("Result:", result)
+        except CalcExceptions as e:
+            print("Error!:", e.message)
+        except Exception as e:
+            print("Unexpected error:", str(e))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
