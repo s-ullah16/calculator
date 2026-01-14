@@ -1,4 +1,4 @@
 calculator
 ==========
 
-Calculator implemented in Python
+Calculator implemented in Python 
